@@ -1,0 +1,37 @@
+/* Shared strategy navigation and compact report surfaces, excluding private portfolio. */
+body{background:#f6f8f8!important;color:#132b32;font-family:"Segoe UI","Microsoft YaHei",sans-serif!important;font-variant-numeric:tabular-nums}
+body .strategy-variant-nav,body .top-nav{box-sizing:border-box;display:flex!important;align-items:center;gap:5px!important;flex-wrap:wrap!important;margin:0!important;padding:9px max(3%,calc(50% - 570px))!important;background:#fff!important;border:0!important;border-bottom:1px solid #dce6e5!important;box-shadow:none!important;width:100%!important;max-width:none!important;position:static}
+body .strategy-variant-nav span,body .top-nav span{display:none}
+body .strategy-variant-nav a,body .top-nav a{background:none!important;padding:7px 11px!important;font:500 14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif!important;border-radius:5px!important;border:0!important;color:#34525a!important;text-decoration:none!important;white-space:nowrap;box-shadow:none!important}
+body .strategy-variant-nav a:hover,body .top-nav a:hover{background:#f0f6f5!important}
+body .strategy-variant-nav a[aria-current="page"],body .top-nav a.active{background:#e4f4ef!important;color:#006f61!important;font-weight:650!important}
+body h1,body .header h1{font-size:24px;letter-spacing:0;color:#132b32}
+body .header{background:#f6f8f8;border:0;box-shadow:none;padding-block:19px 12px}
+body .year-control-row>div{background:#fff!important;border:1px solid #dce6e5!important;border-radius:6px!important;box-shadow:none!important}
+body .volatility-segments button.active,body .download{background:#106c61;color:#fff;border-radius:5px}
+body[data-section="us-market"] h1 a[href="../"]{display:none}
+body .metric,body .card,body .panel,body .allocation-panel,body .episode,body .visual-card,body .method,body .table-section,body .matrix-panel{border:1px solid #e1e7e7;border-radius:7px;background:#fff;box-shadow:none}
+body .metric:hover,body .card:hover{box-shadow:none;transform:none;border-color:#cbd9d6}
+body .card h2,body .panel h2{font-size:17px;color:#132b32}
+body .metrics-bar,body .dashboard{gap:13px}
+body .metric .value,body .metric-value{font-variant-numeric:tabular-nums}
+body .allocation-head,body .allocation-summary,body .allocation-toolbar,body .rebalance-trigger,body .table-wrap thead th{background:#f6fafa}
+body .allocation-toolbar,body .capital-input-wrap,body .volatility-segments,body .rebalance-entry{border-radius:6px}
+body .chart-note,body .allocation-note,body .footer{color:#596e75}
+body .footer{background:#f6f8f8}
+body[data-section="trend-erc"] main,body[data-section="intrinsic-return"] main{width:min(1140px,94%);padding:0;margin:20px auto 42px}
+body[data-section="trend-erc"] :is(section,article,details),body[data-section="intrinsic-return"] :is(section,article,details){border:1px solid #e1e7e7;border-radius:7px;background:white}
+body[data-section="timing-archive"] :is(section,header){background:#fff;color:#132b32;border:1px solid #e1e7e7;border-radius:7px;box-shadow:none}
+body[data-section="timing-archive"] :is(header p,h1 span,.cards>div){color:#536873;border-color:#dce6e5}
+body[data-section="timing-archive"] :is(.eyebrow,.cards b){color:#006f61;letter-spacing:0}
+body[data-section="timing-archive"] h2{font-size:17px}
+body[data-section="timing-archive"] nav[aria-label]{font-size:14px;line-height:1.5}
+body[data-section="timing-archive"] nav[aria-label] a{color:#34525a;text-decoration:none}
+@media(max-width:840px){
+ body .strategy-variant-nav,body .top-nav{padding:6px 7px!important;gap:2px!important;justify-content:flex-start!important}
+ body .strategy-variant-nav a,body .top-nav a{font-size:12px!important;padding:6px 7px!important}
+ body h1,body .header h1{font-size:20px}
+ body[data-section="trend-erc"] main,body[data-section="intrinsic-return"] main{width:95%;margin-top:12px}
+ body .header{padding:12px 10px}
+ body .dashboard,body .metrics-bar{gap:9px}
+}

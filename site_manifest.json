@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-26T20:48:01",
+  "year": 2026,
+  "capital": 5000000,
+  "entrypoint": "index.html",
+  "strategies": [
+    {
+      "id": "risk-parity",
+      "label": "全天候·稳定版",
+      "path": "index.html"
+    },
+    {
+      "id": "strict-risk-parity",
+      "label": "全天候·均衡版",
+      "path": "strict-risk-parity/index.html"
+    },
+    {
+      "id": "intrinsic-return",
+      "label": "内在收益率",
+      "path": "intrinsic-return/index.html"
+    },
+    {
+      "id": "trend-erc",
+      "label": "趋势风险平价",
+      "path": "trend-erc/index.html"
+    },
+    {
+      "id": "risk-review",
+      "label": "风险复盘",
+      "path": "risk-review/index.html"
+    }
+  ],
+  "risk_review": {
+    "path": "risk-review/index.html",
+    "data_as_of": "2026-12-25",
+    "data_path": "data/risk-review/latest.json"
+  },
+  "not_found_page": "404.html",
+  "platforms": [
+    "Cloudflare Pages",
+    "GitHub Pages"
+  ]
+}
