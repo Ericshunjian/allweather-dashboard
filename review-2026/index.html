@@ -18,6 +18,11 @@ h1,h2{color:#123346;line-height:1.48;text-wrap:balance}
 h1{font-size:32px;margin:10px 0 24px}h2{font-size:23px;margin:36px 0 14px}
 p{margin:15px 0}
 figure{margin:22px 0}img{display:block;width:100%;height:auto}
+figure a{display:block;cursor:zoom-in}
+details{margin:12px 0;border-bottom:1px solid #dbe5e5}
+summary{cursor:pointer;font-size:14px;color:#00685d;padding:8px 0}
+summary:hover{text-decoration:underline}
+details table{margin:4px 0 12px}
 figcaption,.note{color:#5b7179;font-size:14px;line-height:1.72}
 figcaption{margin-top:8px;text-align:center}
 table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}
@@ -53,9 +58,12 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid #d6e1e2}
 <p><strong>1. 一季度：黄金大涨，随后出现年内最大回撤</strong></p>
 <p>截至 1 月 29 日，黄金对组合贡献了 4.74 个百分点，占当时组合盈利的近三分之二。</p>
 <p>随后不到两个月，组合从高点回撤 6.17%，3 月 23 日见底，直到 8 月 17 日才重新回到 1 月高点，前后整整 200 天。</p>
+<figure><a href="drawdown.png"><img width="1890" height="1008" src="drawdown.png" alt="黄金、A500、红利和国债分别拖累3.24、1.62、1.10和0.28个百分点，现金抵消0.07个百分点"></a><figcaption>图 2　年内最大回撤的构成，以 1 月 29 日组合净值为基准</figcaption></figure>
+<details><summary>回撤贡献明细</summary>
 <table><thead><tr><th>资产</th><th>回撤期间收益贡献</th></tr></thead>
 <tbody><tr><td>黄金</td><td>−3.24%</td></tr><tr><td>中证 A500</td><td>−1.62%</td></tr><tr><td>红利低波</td><td>−1.10%</td></tr><tr><td>国债期货</td><td>−0.28%</td></tr><tr><td>现金利息</td><td>+0.07%</td></tr></tbody>
 <tfoot><tr><td>合计</td><td>−6.17%</td></tr></tfoot></table>
+</details>
 <p>这次回撤超过一半来自黄金。值得注意的是，股、债、黄金在此期间均产生了负贡献。</p>
 <p>全年看，国债是组合最大的利润来源，但在年内最需要对冲的这段时间，其对冲效果并不理想。</p>
 <p><strong>2. 二季度：权益上涨，但内部差异较大</strong></p>
@@ -64,8 +72,10 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid #d6e1e2}
 <p><strong>3. 下半年：红利与宽基表现反转</strong></p>
 <p>下半年，中证 A500 拖累组合 4.33 个百分点，红利低波贡献 4.58 个百分点，<strong>两者合计仍有 0.25 个百分点的正贡献。</strong></p>
 <p>真正拖累下半年组合表现的是黄金，负贡献达到 2.17 个百分点。</p>
-<figure><a href="02.png"><img width="1890" height="798" src="02.png" alt="一季度、二季度、下半年各资产收益贡献对照"></a><figcaption>图 2　分阶段损益统一除以上年末净资产，单位为百分点</figcaption></figure>
-<p>从全年收益归因来看：</p>
+<figure><a href="02.png"><img width="1890" height="798" src="02.png" alt="一季度、二季度、下半年各资产收益贡献对照"></a><figcaption>图 3　分阶段损益统一除以上年末净资产，单位为百分点</figcaption></figure>
+<p>这种分化在 7 月尤其明显。红利贡献了 2.69 个百分点，同期 A500 拖累了 1.63 个百分点。如果把这两项合并成一栏，只能看到权益赚了 1.06 个百分点。</p>
+<figure><a href="months.png"><img width="1890" height="1575" src="months.png" alt="2026 年各月收益贡献热力图：1 月黄金贡献 3.11 个百分点，7 月红利贡献 2.69 个百分点，国债期货全年贡献 7.11 个百分点"></a><figcaption>图 4　各月对全年收益的贡献，可按列相加，不是单月收益率</figcaption></figure>
+<p>把今年和去年放在一起看：</p>
 <table><thead><tr><th>资产</th><th>2025 年</th><th>2026 年至今</th></tr></thead>
 <tbody><tr><td>国债期货</td><td>−1.96%</td><td>+7.11%</td></tr><tr><td>红利低波</td><td>+1.03%</td><td>+2.58%</td></tr><tr><td>中证 A500</td><td>+6.01%</td><td>−1.92%</td></tr><tr><td>黄金</td><td>+11.89%</td><td>−1.37%</td></tr><tr><td>现金利息</td><td>+0.65%</td><td>+0.79%</td></tr></tbody>
 <tfoot><tr><td>组合收益</td><td>17.62%</td><td>7.19%</td></tr></tfoot></table>
@@ -76,6 +86,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid #d6e1e2}
 <table><thead><tr><th>2017 年以来</th><th>结果</th></tr></thead><tbody>
 <tr><td>完整观察月份</td><td>118 个月</td></tr><tr><td>调仓产生正贡献</td><td>65 次</td></tr><tr><td>调仓胜率</td><td>55.08%</td></tr><tr><td>月均调仓增益</td><td>4.85 bp</td></tr><tr><td>算术年化调仓增益</td><td>0.58%</td></tr></tbody></table>
 <p>其中，2024 年 9 月和 10 月两次调仓，就贡献了约 42% 的累计调仓增益。剔除这两个月，年化增益下降至 0.35%。</p>
+<figure><a href="rebalance.png"><img width="1890" height="1039" src="rebalance.png" alt="全部 118 个月累计调仓增益为 572.8 个基点，剔除 2024 年 9、10 月后降至 334.4 个基点"></a><figcaption>图 5　虚线仅将这两个月的增益记为零，其余月份不变。两条线均为算术累加，不是复利净值</figcaption></figure>
 <p>这部分收益并不算高，而且一定程度上依赖少数特殊行情。实验只能衡量单次调仓的增量价值，并不能衡量整个资产配置框架的价值。</p>
 <p>对于未来收益的判断，还是应该回到底层资产本身。</p>
 <h2>三、当前大类资产的内在收益率还有多少？</h2>
@@ -86,9 +97,12 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid #d6e1e2}
 <p><strong>黄金。</strong>黄金没有现金流，难以采用传统估值方法。暂时给予 4.5% 的长期名义回报假设。</p>
 <p><strong>国债期货。</strong>以 100 元名义敞口为例，采用 7 年国债收益率近似最便宜可交割券的到期收益率，减去隐含回购利率（IRR）的 10 日均值，估算期货静态持有收益。</p>
 <p>假设保证金比例为 2%，剩余 98 元按 DR001 计息。</p>
+<figure><a href="carry.png"><img width="1890" height="945" src="carry.png" alt="每百元国债期货名义敞口的静态持有收益从 3.14 元降至 0.35 元，资金利息从 1.99 元降至 1.21 元"></a><figcaption>图 6　国债期货的两项收益，未计利率下行带来的资本利得</figcaption></figure>
+<details><summary>国债利率、IRR 与资金利息明细</summary>
 <table><thead><tr><th>指标</th><th>2022 年底</th><th>当前</th></tr></thead><tbody>
 <tr><td>7 年国债收益率</td><td>2.82%</td><td>1.35%</td></tr><tr><td>IRR 均值</td><td>−0.32%</td><td>1.00%</td></tr><tr><td>DR001</td><td>2.03%</td><td>1.23%</td></tr><tr><td>期货静态持有收益</td><td>3.14%</td><td>0.35%</td></tr><tr><td>备付资金收益</td><td>1.99%</td><td>1.21%</td></tr></tbody>
 <tfoot><tr><td>综合年化回报估计</td><td>5.13%</td><td>1.56%</td></tr></tfoot></table>
+</details>
 <p>2022 年底，不仅现券收益率较高，国债期货也有较大的贴水，资金管理收益同样比较可观。目前这三个条件均发生了变化。</p>
 <p>需要说明的是，这里只是将当时的市场条件年化，并不意味着基差和资金利率能够维持一年。</p>
 <h2>四、组合内在收益率从 5.63% 降至 2.03%</h2>
@@ -97,14 +111,20 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid #d6e1e2}
 <tr><td>黄金</td><td>3.76%</td><td>4.50%</td><td>0.17%</td></tr><tr><td>红利低波</td><td>10.31%</td><td>4.28%</td><td>0.44%</td></tr><tr><td>中证 A500</td><td>4.48%</td><td>3.43%</td><td>0.15%</td></tr><tr><td>国债期货</td><td>81.45%</td><td>1.56%</td><td>1.27%</td></tr></tbody>
 <tfoot><tr><td>合计</td><td>100%</td><td></td><td>2.03%</td></tr></tfoot></table>
 <p>当前组合内在收益率为 <strong>2.03%</strong>，处于 2021 年以来历史月末样本的第 19.7 百分位。作为对比，2022 年底这一数值为 5.63%。</p>
-<figure><a href="03.png"><img width="1890" height="798" src="03.png" alt="2021 年以来组合内在收益率走势，历史中位数 3.33%，最新值 2.03%"></a><figcaption>图 3　组合内在收益率，不含账户杠杆</figcaption></figure>
-<p>进一步做一个控制变量实验：</p>
+<figure><a href="03.png"><img width="1890" height="798" src="03.png" alt="2021 年以来组合内在收益率走势，历史中位数 3.33%，最新值 2.03%"></a><figcaption>图 7　组合内在收益率，不含账户杠杆</figcaption></figure>
+<p>是资产的预期回报降了，还是模型恰好把更多仓位配给了低收益资产？我把两项分开算。</p>
+<figure><a href="bridge.png"><img width="1890" height="1008" src="bridge.png" alt="从 5.63% 到 2.03%，先替换回报估计降至 2.45%，再更新权重降低 0.42 个百分点"></a><figcaption>图 8　蓝柱保留 2022 年底权重，橙色为各步骤的变化量，单位为百分点</figcaption></figure>
+<details><summary>三种权重与估值组合</summary>
 <table><thead><tr><th>情景</th><th>组合内在收益率</th></tr></thead><tbody>
 <tr><td>2022 年底权重＋当时估值</td><td>5.63%</td></tr><tr><td>2022 年底权重＋当前估值</td><td>2.45%</td></tr><tr><td>当前权重＋当前估值</td><td>2.03%</td></tr></tbody></table>
+</details>
 <p>即使完全保留 2022 年底的资产配置比例，按照今天的市场条件重新计算，组合内在收益率也只剩 2.45%。</p>
 <p>按照上述分解顺序，约 88% 的下降来自底层资产预期回报的变化，其余来自配置权重变化。</p>
 <p>当然，2.03% 并不是对明年账户收益率的预测。它没有考虑组合杠杆、未来利率变化以及资产价格重估。</p>
 <h2>五、对未来收益的预期</h2>
+<p>估值能否帮我判断未来收益？我把 2021 年 1 月至 2023 年 11 月的 35 个月末，按当时的组合内在收益率从低到高分成三组，再看同一批买点后来赚了多少。</p>
+<figure><a href="groups.png"><img width="1890" height="1113" src="groups.png" alt="起点内在收益率由低到高三组，其后三年原策略平均年化回报分别为 16.56%、18.49%、23.06%"></a><figcaption>图 9　图例为各组起点的平均内在收益率，柱高为原策略净值的后续年化回报均值，含杠杆和现金利息</figcaption></figure>
+<p>高组后续三年的平均年化回报比低组高 6.50 个百分点。但 35 个持有期里，有 27 个都经历了 2024 年 9 月。把买点挪一个月，三年的行情仍有 35 个月相同。仅凭这张图，我还不会按估值高低直接加减仓。</p>
 <p>过去几年，大类资产策略的收益很大程度上受益于债券利率持续下行，以及黄金价格的大幅上涨。</p>
 <p>2024 年，仅国债期货和黄金两项，就为组合贡献了 24.45 个百分点的收益。未来这些收益能否复制，我没有太大的把握。</p>
 <p>随着境内利率中枢下移，债券本身提供的静态收益越来越低。权益资产同样需要考虑买入时的估值。即使资产之间仍然具有较好的分散效果，组合的预期回报也可能下降。</p>
@@ -113,7 +133,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid #d6e1e2}
 <p>明年利率还能下多少，我有自己的判断。但做收益预算的时候，我不打算先把这笔钱算进去。</p>
 <p>感谢阅读。</p>
 <p class="note">数据截至 2026 年 12 月 25 日。采用严格风险平价 8% 波动率上限档，2017 年成立路径，国债期货按照整数手计算，闲置现金年化收益率 2%，未扣除交易成本。分项独立四舍五入。以上均为历史模拟及个人研究记录，不构成投资建议。</p>
-<footer><a href="../strict-risk-parity/">均衡版回测</a><a href="../risk-review/#rebalance">调仓收益归因</a><a href="../intrinsic-return/">组合内在收益率</a></footer>
+<footer><a href="charts.zip" download="大类资产复盘-九张高清图.zip">下载 9 张高清图</a><a href="../strict-risk-parity/">均衡版回测</a><a href="../risk-review/#rebalance">调仓收益归因</a><a href="../intrinsic-return/">组合内在收益率</a></footer>
 </article>
 </body>
 </html>
