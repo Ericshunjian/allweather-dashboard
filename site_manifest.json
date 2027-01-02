@@ -15,6 +15,11 @@
       "path": "strict-risk-parity/index.html"
     },
     {
+      "id": "enhanced",
+      "label": "全天候·增强版",
+      "path": "enhanced/index.html"
+    },
+    {
       "id": "intrinsic-return",
       "label": "内在收益率",
       "path": "intrinsic-return/index.html"

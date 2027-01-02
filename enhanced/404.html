@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="public-disclosure" content="results-only-v1">
+<title>全天候·增强版 — 大类资产配置</title>
+<link rel="stylesheet" href="../assets/strategies.css?v=1223">
+<style>
+*{box-sizing:border-box}body{margin:0;--teal:#087467;--ink:#132b32;--sub:#536f76;--line:#e1e9e8;--blue:#527ba2;font-size:14px;line-height:1.55}main{width:min(1140px,94%);margin:24px auto 42px}h1,h2,p,h3{margin:0}h1{line-height:1.4}h2{font-size:17px}h3{font-size:14px}p,.note,small{font-size:13px;color:var(--sub)}.note{margin-top:12px;line-height:1.75}header p{margin-top:6px}.row,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:flex-start}.tag{font-size:12px;color:#046659;background:#e0f2eb;padding:3px 9px;border-radius:4px}.panel,.metrics{margin-top:15px}.panel{padding:18px 20px;min-width:0}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.metric{padding:14px 17px}.metric strong{font:650 25px/1.5 'Segoe UI',sans-serif;display:block;letter-spacing:-.5px}.metric:first-child strong,.green,.pos{color:var(--teal)}.neg{color:#b34a30}.metric small{display:block;font-size:12px}.metric p{font-weight:550}.seg{display:inline-flex;background:#eff4f4;border-radius:6px;padding:3px;gap:2px}button,select{font:inherit;cursor:pointer;color:var(--sub);border:0;background:none;padding:5px 12px;border-radius:4px;font-size:13px;white-space:nowrap}button[aria-pressed=true]{color:#fff;background:#106c61;font-weight:600}button:not([aria-pressed=true]):hover{background:#dceae8}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #41978f;outline-offset:2px}select{border:1px solid #d6e3e2;background:white;color:var(--ink)}.risk{color:var(--sub);font-size:13px}.risk button{min-width:40px;padding:5px 9px}.controls{gap:18px}@media(max-width:670px){.controls{width:100%;gap:6px}.risk button{min-width:33px;padding:5px 7px}}.grid{display:grid;grid-template-columns:1.82fr 1fr;gap:14px}.legend{gap:16px;color:var(--sub);font-size:12px;margin:14px 0 4px}.legend span:before,.dot{content:'';display:inline-block;width:16px;height:3px;background:var(--teal);vertical-align:middle;margin-right:6px;border-radius:2px}.legend span+span:before{background:var(--blue)}.plot{position:relative;margin-top:7px}canvas{width:100%;height:270px;touch-action:pan-y;display:block}.tip{position:absolute;pointer-events:none;background:#14333bf5;color:white;padding:9px 12px;font-size:12px;border-radius:5px;line-height:1.8}.tip b{margin-left:12px;float:right}.graph .note{min-height:22px}.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}td,th{padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#f5f9f9;color:var(--sub);font-size:12px;font-weight:550}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f5faf9}.pos,.neg{font-weight:600}.alloc td,.alloc th{padding:8px 6px}.dot{width:8px;height:8px;margin-right:7px}.alloc .seg{margin-top:14px;display:flex}.alloc .seg button{flex:1;padding:4px 7px}.alloc .scroll{margin-top:10px}.band{display:flex;gap:2px;overflow:hidden;border-radius:3px;height:10px;margin:14px 0 10px}.band i{display:block}.alloc .note{font-size:12px}.highlight{background:#eaf6f2;font-weight:600;color:var(--teal)}.bars{width:29%}.bars i{height:7px;display:block;border-radius:0 3px 3px 0;margin:4px 0}.bars i:first-child{background:var(--teal)}.bars i+i{background:var(--blue)}.bars{text-align:left}.stats td:first-child{font-weight:600}summary{cursor:pointer;font-weight:600}footer{margin:20px 0;color:var(--sub);font-size:12px}#status{text-align:center;color:#9a4928}footer a{color:var(--teal)}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:22px}.alloc .seg{display:inline-flex}.alloc td,.alloc th{padding:9px}.alloc .band{height:12px}}
+@media(max-width:670px){main{margin-top:14px;width:95%}.metrics{grid-template-columns:repeat(6,1fr)}.metric{grid-column:span 2}.metric:nth-child(-n+2){grid-column:span 3}.metric strong{font-size:20px}.metric p,.metric small{font-size:11px}.panel{padding:13px 11px;margin-top:10px}.metrics{margin-top:11px}.grid{gap:0}.risk{justify-content:space-between;width:100%}.legend{margin:8px 0 0}canvas{height:218px}td,th{padding:9px 7px}.bars{display:none}.years td,.years th{padding:9px 3px}.panel h2{font-size:16px!important}.panel button,.panel select{font-size:12px;padding:5px 8px}p,.note{font-size:12px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:#f6fafa}.scroll .highlight td:first-child{background:#eaf6f2}.alloc td,.alloc th{padding:8px 4px}.alloc .seg{display:flex}.years,.alloc table{font-size:12px}.metric{padding:9px}.row,.line{gap:7px}}
+</style>
+</head>
+<body data-section="enhanced">
+<nav class="strategy-variant-nav" aria-label="大类策略">
+<a href="../">全天候·稳定版</a>
+<a href="../strict-risk-parity/">全天候·均衡版</a>
+<a href="./" aria-current="page">全天候·增强版</a>
+<a href="../intrinsic-return/">内在收益率</a>
+<a href="../trend-erc/">趋势风险平价</a>
+<a href="../risk-review/">风险复盘</a>
+<a href="../us-market/">美股观察</a>
+<a href="../us-timing/">美股择时</a>
+</nav>
+<main>
+<header class="row"><div><div class="line"><h1>全天候·增强版</h1><span class="tag">历史模拟</span></div><p id="asof"></p></div>
+<div class="line controls"><div class="line risk">预测波动上限<div id="vol" class="seg" role="group" aria-label="预测波动上限"><button>8%</button><button>10%</button></div></div><div class="line risk">主动风险预算<div id="budget" class="seg" role="group" aria-label="主动风险预算"><button>1%</button><button>2%</button><button>3%</button><button>4%</button><button>5%</button></div></div></div></header>
+<p class="note">以均衡版的严格风险平价组合为基准，根据各类资产的预期回报调整配置。主动风险预算控制相对基准的偏离。波动上限用于调仓时的预测，实际波动可能更高。</p>
+<div id="status">正在加载回测数据…</div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="grid">
+<section class="panel graph"><div class="row"><h2>历史表现</h2><div class="line"><div id="mode" class="seg" role="group" aria-label="图表类型"><button>净值</button><button>回撤</button><button>超额</button></div><select id="range" aria-label="图表年份"><option value="">全区间</option></select></div></div>
+<div id="legend" class="line legend"></div><div class="plot"><canvas id="chart" tabindex="0" aria-label="日度回测曲线，可用左右方向键查询逐日数据"></canvas><div class="tip" id="tip" hidden></div></div>
+<p class="note" id="chartNote"></p></section>
+<section class="panel alloc"><div class="row"><h2>模拟持仓</h2><small id="posdate"></small></div>
+<div class="seg" id="units" role="group" aria-label="持仓口径"><button>净资产敞口</button><button>相对权重</button><button>资金占用</button></div>
+<div class="band" id="band" aria-hidden="true"></div><div class="scroll"><table id="allocation"></table></div>
+<p class="note" id="posNote"></p></section></div>
+<section class="panel"><div class="row"><h2>逐年收益对比</h2><small id="win"></small></div>
+<div class="scroll"><table class="years" id="years"></table></div><p class="note" id="yearNote"></p></section>
+<section class="panel"><div class="row"><h2>各档风险与收益</h2><small id="which"></small></div>
+<div class="scroll"><table class="stats" id="compare"></table></div><p class="note">实际跟踪误差按增强版与基准的每日收益差计算。成交取整、价格变动与持仓漂移都会使实际值偏离预算。</p></section>
+<section class="panel"><div class="row"><h2>模拟调仓记录</h2><select id="ordersYear" aria-label="调仓年份"></select></div>
+<div class="scroll"><table id="orders"></table></div><p class="note">各项为模拟成交后的名义敞口占净资产的比例。可用现金已扣除期货保证金。持仓比例在调仓后随市场价格变动。</p></section>
+<details class="panel"><summary>回测口径与风险说明</summary>
+<p class="note">均衡版与增强版从同一天重新起算，均采用月度调仓、下一交易日收盘模拟成交。权益采用全收益指数，黄金采用场内基金，国债期货按整手交易。同一波动档下，基准和增强版执行相同的名义敞口上限。基准触及上限时按比例缩减，因此风险分配保持不变。两组均计入现金利息及估算交易和移仓成本，因此与其他页面的原始路径可能有差异。</p>
+<p class="note">年化收益按复利计算。年化波动和夏普按日收益统计，夏普使用年化 2% 的现金回报作为参照。最长水下期按净值连续低于历史前高的交易日计。年交易额为调仓成交绝对额相对净资产的年化合计，不含首次建仓和移仓。</p>
+<p class="note">历史估值由留存的组合估值数据还原。部分指数含发布前回溯数据，档位比较使用同一历史样本。未模拟盘中追保及真实基金跟踪偏差。杠杆会放大盈亏，模拟结果不代表实盘或未来收益。</p></details>
+<footer class="row"><span>仅供研究，不构成投资建议。</span><a href="../strict-risk-parity/">查看全天候·均衡版 →</a></footer>
+</main>
+<script src="./results8.js"></script>
+<script src="./results10.js"></script>
+<script src="./view.js"></script>
+</body></html>
