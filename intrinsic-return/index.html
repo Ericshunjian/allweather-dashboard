@@ -35,7 +35,6 @@ h1{font-size:23px}h2{font-size:16px}strong{font-size:24px}section,details{paddin
 
 <div class="strategy-variant-nav" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#fffaf2;color:#102030;border-bottom:1px solid rgba(16,32,48,.08);box-shadow:0 10px 24px rgba(16,32,48,.04);">
   <span style="font-size:12px;opacity:.72;">页面</span>
-  <a href="../" style="text-decoration:none;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(16,32,48,.10);color:#102030;font-weight:600;">全天候·稳定版</a>
   <a href="../strict-risk-parity/" style="text-decoration:none;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(16,32,48,.10);color:#102030;font-weight:600;">全天候·均衡版</a>
 <a href="../enhanced/" style="text-decoration:none;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(16,32,48,.10);color:#102030;font-weight:600;">全天候·增强版</a>
   <a href="../intrinsic-return/" style="text-decoration:none;padding:8px 14px;border-radius:999px;background:#e9dcc6;border:1px solid rgba(16,32,48,.10);color:#102030;font-weight:600;">内在收益率</a>
@@ -134,7 +133,7 @@ function render(){
   el('annual').innerHTML=table(['年份','无杠杆估值','含杠杆收益'],m.years.map(([year,start,e,r],i)=>[year+(i===0?' 至今':''),e==null?'—':pct(e),pct(r)]));
 }
 window.addEventListener('DOMContentLoaded',()=>{
-  Object.keys(payload.models).forEach(label=>el('model').add(new Option(label,label)));
+  Object.keys(payload.models).filter(label=>label.startsWith('均衡版')).forEach(label=>el('model').add(new Option(label,label)));
   el('method').onclick=e=>{
     if(!e.target.dataset.mode)return;
     el('method').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));

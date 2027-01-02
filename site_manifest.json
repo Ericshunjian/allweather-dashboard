@@ -5,12 +5,6 @@
   "entrypoint": "index.html",
   "strategies": [
     {
-      "id": "risk-parity",
-      "label": "全天候·稳定版",
-      "path": "index.html",
-      "data_as_of": "2026-12-31"
-    },
-    {
       "id": "strict-risk-parity",
       "label": "全天候·均衡版",
       "path": "strict-risk-parity/index.html",
