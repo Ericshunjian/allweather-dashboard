@@ -481,8 +481,9 @@
 <link rel="stylesheet" href="assets/visitor-stats.css" data-site-visitor-stats-style="v1">
 <link id="strategies-css" rel="stylesheet" href="./assets/strategies.css?v=1223">
 <meta name="public-disclosure" content="results-only-v1">
+<link rel="stylesheet" href="./assets/allweather.css?v=20270102a">
 </head>
-<body data-section="home">
+<body class="aw" data-section="home">
 
 <div class="strategy-variant-nav" role="navigation" aria-label="大类策略">
 <a href="./" aria-current="page">全天候·稳定版</a>
@@ -497,94 +498,49 @@
 
 
 <div class="decision-stack">
-<div class="header">
-    <h1 id="dashboard-title">📊 全天候·稳定版 — 成立于 2017 年</h1>
-    <div id="dashboard-date" class="date">
-        策略成立日: 2017-01-01 · 数据截至: 2026-12-25 · 生成时间: 2026-12-26 20:17
+<header class="aw-heading">
+    <div>
+        <div class="aw-title"><h1 id="dashboard-title">全天候·稳定版</h1><span class="badge">历史模拟</span></div>
+        <div id="dashboard-date" class="aw-date">正在加载历史数据…</div>
     </div>
-</div>
-
-<div class="year-control-row" style="padding: 12px 30px 0; display: flex; justify-content: flex-end;">
-    <div style="display: flex; align-items: center; gap: 12px; background: #fffaf2; border: 1px solid rgba(16,32,48,0.10); border-radius: 14px; padding: 10px 12px; box-shadow: 0 12px 30px rgba(16,32,48,.05);">
-        <span style="color: #6b7280; font-size: 13px;">策略成立年份:</span>
-        <select id="calc-year" style="background: #fff; border: 1px solid rgba(16,32,48,0.14); color: #102030; padding: 6px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;">
+    <div class="aw-controls">
+        <label class="aw-control year">起始年份<select id="calc-year">
             <option value="2017" selected>2017</option><option value="2018" >2018</option><option value="2019" >2019</option><option value="2020" >2020</option><option value="2021" >2021</option><option value="2022" >2022</option><option value="2023" >2023</option><option value="2024" >2024</option><option value="2025" >2025</option><option value="2026" >2026</option>
-        </select>
+        </select></label>
+        <div class="aw-control risk-level"><span>预测波动率上限</span><div class="aw-segments" role="group" aria-label="预测波动率上限">
+            <button type="button" data-vol-target="0.08" aria-pressed="false">8%</button><button type="button" data-vol-target="0.10" aria-pressed="false">10%</button><button type="button" data-vol-target="none" class="active" aria-pressed="true">不限</button>
+        </div></div>
     </div>
-</div>
+</header>
 
-<div id="metrics-section" class="metrics-bar">
-    <div class="metric">
-        <div class="label">区间累计收益</div>
-        <div class="value positive">0.79%</div>
-    </div>
-    <div class="metric">
-        <div class="label">年化收益</div>
-        <div class="value positive">0.84%</div>
-    </div>
-    <div class="metric">
-        <div class="label">年化波动</div>
-        <div class="value neutral">13.20%</div>
-    </div>
-    <div class="metric">
-        <div class="label">夏普比率</div>
-        <div class="value neutral">-0.09</div>
-    </div>
-    <div class="metric">
-        <div class="label">最大回撤</div>
-        <div class="value negative">-9.47%</div>
-    </div>
-    <div class="metric">
-        <div class="label">VaR (95%)</div>
-        <div class="value negative">-1.23%</div>
-    </div>
-    <div class="metric">
-        <div class="label">名义杠杆</div>
-        <div class="value neutral">4.2x</div>
-    </div>
-    <div class="metric">
-        <div class="label">资金占用率</div>
-        <div class="value neutral">96.9%</div>
-    </div>
-</div>
+<div id="metrics-section" class="metrics-bar" aria-live="polite"></div>
 <div id="dashboard-loading" class="dashboard-loading" hidden>正在加载历史数据...</div>
 
 
 <section class="allocation-panel">
     <div class="allocation-toolbar">
-        <div>
-            <h2>当前配置建议</h2>
-            <div class="allocation-subtitle">切换成立年份后，配置与历史回放同步更新。</div>
-        </div>
+        <h2>模拟配置</h2>
         <label class="capital-input-label">
-            <span>当前可投入资金</span>
-            <span class="capital-input-wrap">¥ <input id="calc-capital" type="number" min="1" step="10000" value="5000000"></span>
+            <span>模拟资金</span>
+            <span class="capital-input-wrap">¥ <input id="calc-capital" aria-label="模拟资金（元）" type="number" min="1" step="any" inputmode="decimal" value="5000000"></span>
         </label>
     </div>
-
-    <div class="volatility-control">
-        <span class="volatility-control-label">波动率上限</span>
-        <div class="volatility-segments" role="group" aria-label="波动率上限">
-            <button type="button" data-vol-target="0.08" aria-pressed="false">8%</button><button type="button" data-vol-target="0.10" aria-pressed="false">10%</button><button type="button" data-vol-target="none" class="active" aria-pressed="true">不限制</button>
-        </div>
-    </div>
-
     <div id="calc-meta" class="allocation-meta"></div>
+    <div class="aw-breakdown"><span>资金占用分布</span><div id="band" class="aw-band" role="img" aria-label="资金占用分布"></div></div>
     <div class="allocation-head">
-        <span>资产</span><span>理论权重</span><span>目标敞口</span><span>执行数量</span>
+        <span>资产</span><span>目标权重</span><span>名义金额</span><span>模拟数量</span>
     </div>
     <div id="calc-results"></div>
     <div class="allocation-summary with-volatility">
         <div><span>预计资金占用</span><strong id="calc-margin-occupy">¥0</strong><small id="calc-margin-ratio">0%</small></div>
-        <div><span>现金管理仓位</span><strong id="calc-remaining-cash">¥0</strong><small>现金模拟收益</small></div>
+        <div><span class="cash">可用现金</span><strong id="calc-remaining-cash">¥0</strong><small id="cash-ratio"></small></div>
         <div><span>总名义敞口</span><strong id="calc-total-nominal">¥0</strong><small id="calc-nominal-leverage">0.0x</small></div>
 
         <div><span>取整后预计波动</span><strong id="calc-forecast-vol">0%</strong><small id="calc-risk-scale">缩放 0%</small></div>
 
     </div>
-    <div class="allocation-note">目标敞口为模型配置结果；现货金额与期货名义敞口口径不同。</div>
-    <div class="allocation-note">现货为买入金额；期货为名义金额，保证金另列。</div>
-
+    <div class="aw-alert" id="cash-alert" role="status"></div>
+    <div class="allocation-note">目标权重按取整前的总名义敞口计算，期货按保证金占用资金。修改模拟资金只影响本表，顶部指标来自历史回放。</div>
 </section>
 
 </div>
@@ -592,13 +548,13 @@
 <div class="dashboard">
     <!-- 1. 净值曲线 -->
     <div class="card full-width">
-        <h3>📈 起始以来净值走势 (杠杆后 vs 名义)</h3>
+        <h3>历史表现 · 累计收益</h3>
         <div id="benchmark-note" style="font-size: 12px; line-height: 1.6; color: #5f6b7a; margin: 2px 0 12px 0;">业绩基准: 80债/20股 = 80% 中债-新综合财富(总值)指数 + 20% 沪深300全收益指数(H00300)；60债/40股 = 60% 中债-新综合财富(总值)指数 + 40% 沪深300全收益指数(H00300)，均按日收益复合。</div>
         <div id="chart-nav" class="plotly-chart"></div>
     </div>
 
     <div class="card full-width">
-        <h3>📈 股债期货风险平价</h3>
+        <h3>股债期货风险平价</h3>
         <div id="equity-bond-futures-note" style="font-size: 12px; line-height: 1.6; color: #5f6b7a; margin: 2px 0 12px 0;"></div>
         <div id="chart-equity-bond-futures" class="plotly-chart"></div>
     </div>
@@ -614,61 +570,61 @@
 
     <!-- 2. 回撤 -->
     <div class="card">
-        <h3>📉 回撤走势</h3>
+        <h3>回撤走势</h3>
         <div id="chart-drawdown" class="plotly-chart"></div>
     </div>
 
     <!-- 3. 月度收益 -->
     <div class="card">
-        <h3>📊 月度收益</h3>
+        <h3>月度收益</h3>
         <div id="chart-monthly" class="plotly-chart"></div>
     </div>
 
     <!-- 4. 权重配比 -->
     <div class="card">
-        <h3>🎯 当前持仓权重</h3>
+        <h3>模拟持仓权重</h3>
         <div id="chart-weights" class="plotly-chart"></div>
     </div>
 
     <!-- 5. 相关性矩阵 -->
     <div class="card">
-        <h3>🔗 近期资产相关性</h3>
+        <h3>近期资产相关性</h3>
         <div id="chart-corr" class="plotly-chart"></div>
     </div>
 
     <!-- 6. 各资产区间表现 -->
     <div class="card">
-        <h3>📊 各资产区间走势</h3>
+        <h3>各资产区间走势</h3>
         <div id="chart-assets" class="plotly-chart"></div>
     </div>
 
     <!-- 7. 月度归因 -->
     <div class="card">
-        <h3>🧩 月度收益归因</h3>
+        <h3>月度收益归因</h3>
         <div id="chart-attribution" class="plotly-chart"></div>
     </div>
     <div class="card">
-        <h3>📅 年度收益</h3>
+        <h3>年度收益</h3>
         <div id="chart-yearly" class="plotly-chart"></div>
     </div>
     <div class="card">
-        <h3>🧩 年度收益归因</h3>
+        <h3>年度收益归因</h3>
         <div id="chart-yearly-attribution" class="plotly-chart"></div>
     </div>
     <div class="card">
-        <h3>📉 组合波动率时间序列</h3>
+        <h3>组合波动率时间序列</h3>
         <div class="chart-note">比较历史实现风险与模型事前估计；实际风险可能偏离目标。</div>
         <div id="chart-volatility-history" class="plotly-chart volatility-history-chart"></div>
     </div>
     <div class="card">
-        <h3>📐 资产权重时间序列</h3>
+        <h3>资产权重时间序列</h3>
         <div class="chart-note">四类风险资产按每日实际名义敞口占总名义敞口的比例展示，国债期货采用合约名义面值；每天四项合计100%。</div>
         <div id="chart-weight-history" class="plotly-chart weight-history-chart"></div>
     </div>
     <div id="rebalance-section">
 
         <div class="card full-width">
-            <h3>🔁 历史配置记录</h3>
+            <h3>历史配置记录</h3>
             <div class="empty-state">正在加载所选历史场景...</div>
         </div>
 
@@ -676,12 +632,12 @@
 </div>
 
 <div class="footer">
-    全天候·稳定版 · 公开结果
+    全天候·稳定版 · 历史模拟仅供研究，实际波动可能高于预测上限。
 </div>
 
 <script>
-    var plotBg = '#fffaf2';
-    var paperBg = '#fffaf2';
+    var plotBg = '#ffffff';
+    var paperBg = '#ffffff';
     var gridColor = 'rgba(16,32,48,0.10)';
     var fontColor = '#102030';
     var baseLayout = {
@@ -817,8 +773,9 @@
         let totalNominal = 0;
         let totalCapitalUsed = 0;
         const actualExposures = [];
+        const cashShares = [];
 
-        assetDefinitions.forEach((asset) => {
+        assetDefinitions.forEach((asset,assetIndex) => {
             const price = latestPrices[asset.code] || asset.price || 0;
             const targetWeight = targetWeights[asset.code] || 0;
             const unit = asset.unit || (asset.type === 'futures' ? '手' : '份');
@@ -837,9 +794,7 @@
             const actualCapitalUsed = asset.type === 'futures'
                 ? actualNominal * asset.margin_rate
                 : actualNominal;
-            const amountText = asset.type === 'futures'
-                ? `${fmtCny(actualNominal)} 名义`
-                : fmtCny(actualNominal);
+            const amountText = fmtCny(actualNominal);
             const executionText = asset.type === 'futures'
                 ? `${fmtQty(roundedQty, 0)} 手<span>保证金 ${fmtCny(actualCapitalUsed)}</span>`
                 : isAmountProxy
@@ -849,24 +804,36 @@
             totalNominal += actualNominal;
             totalCapitalUsed += actualCapitalUsed;
             actualExposures.push(actualNominal / capital);
+            cashShares.push(actualCapitalUsed / capital);
 
             html += `
             <div class="allocation-row">
-                <div class="allocation-asset"><strong>${asset.name}</strong><span>${asset.code}</span></div>
-                <div class="allocation-cell" data-label="理论权重"><strong>${fmtPct(targetWeight)}</strong></div>
-                <div class="allocation-cell" data-label="目标敞口"><strong>${amountText}</strong></div>
-                <div class="allocation-cell allocation-execution" data-label="执行数量"><strong>${executionText}</strong></div>
+                <div class="allocation-asset"><strong data-short="${['黄金ETF','红利低波','中证A500','国债期货'][assetIndex]}">${asset.name}</strong><span>${asset.code}</span></div>
+                <div class="allocation-cell" data-label="目标权重"><strong>${fmtPct(targetWeight)}</strong></div>
+                <div class="allocation-cell" data-label="名义金额"><strong>${amountText}</strong><span>占净值 ${fmtPct(actualNominal / capital, 2)}</span></div>
+                <div class="allocation-cell allocation-execution" data-label="模拟数量"><strong>${executionText}</strong></div>
             </div>`;
         });
 
         resultsDiv.innerHTML = html;
+        const available = Math.max(0,1 - totalCapitalUsed / capital);
+        const shares = [...cashShares, available];
+        const labels = [...assetDefinitions.map(item => item.name), '可用现金'];
+        const band = document.getElementById('band');
+        const desc = shares.map((v,i) => labels[i] + ' ' + fmtPct(v,2));
+        band.setAttribute('aria-label', desc.join('，'));
+        band.innerHTML = shares.map((v,i) => `<i style="flex:${v}" title="${desc[i]}"></i>`).join('');
+        document.getElementById('cash-ratio').textContent = fmtPct(available,2);
+        const shortfall = totalCapitalUsed - capital;
+        document.getElementById('cash-alert').textContent = shortfall > 0.01
+            ? '取整后资金缺口 ' + fmtCny(shortfall) + '，分布按实际占用归一化。' : '';
         const actualForecastVol = calculatePortfolioVolatility(actualExposures, covariance);
         {
             const targetLabel = selectedVolatilityTarget === null
-                ? '不限制波动率'
-                : `${fmtPct(selectedVolatilityTarget, 0)}波动率上限`;
+                ? '波动率不限'
+                : `${fmtPct(selectedVolatilityTarget, 0)} 波动率上限`;
             const baseVolLabel = baseForecastVol === null ? '--' : fmtPct(baseForecastVol, 1);
-            calcMeta.innerText = `${targetLabel} · 调仓时未缩放 ${baseVolLabel} · 数据截至 ${latestDate}`;
+            calcMeta.innerText = `${targetLabel} · 缩放前波动 ${baseVolLabel} · ${latestDate}`;
         }
         totalNominalDiv.innerText = fmtCny(totalNominal);
         marginOccupySpan.innerText = fmtCny(totalCapitalUsed);
@@ -1075,7 +1042,7 @@
     function buildMetricsHtml(metrics) {
         return `
         <div class="metric">
-            <div class="label">区间累计收益</div>
+            <div class="label">累计收益</div>
             <div class="value ${metrics.ytd_total >= 0 ? 'positive' : 'negative'}">${fmtPct(metrics.ytd_total, 2)}</div>
         </div>
         <div class="metric">
@@ -1095,21 +1062,21 @@
             <div class="value negative">${fmtPct(metrics.max_dd, 2)}</div>
         </div>
         <div class="metric">
-            <div class="label">VaR (95%)</div>
+            <div class="label">日 VaR 95%</div>
             <div class="value negative">${fmtPct(metrics.var_95, 2)}</div>
         </div>
         <div class="metric">
-            <div class="label">名义杠杆</div>
+            <div class="label">期末杠杆</div>
             <div class="value neutral">${metrics.nominal_leverage.toFixed(1)}x</div>
         </div>
         <div class="metric">
-            <div class="label">资金占用率</div>
+            <div class="label">期末占用率</div>
             <div class="value neutral">${fmtPct(metrics.capital_usage_ratio, 1)}</div>
         </div>`;
     }
 
     function buildRebalanceHtml(records, initialCapital) {
-        const scenarioLabel = selectedVolatilityTarget === null ? '不限制波动率' : `${fmtPct(selectedVolatilityTarget, 0)}波动率上限`;
+        const scenarioLabel = selectedVolatilityTarget === null ? '波动率不限' : `${fmtPct(selectedVolatilityTarget, 0)} 波动率上限`;
         const heading = `<h3>历史配置 · 模拟回放账户</h3>
             <div class="rebalance-context">初始本金 ${fmtCny(initialCapital)} · ${scenarioLabel} · 非实盘交易单</div>`;
         if (!records.length) {
@@ -1484,7 +1451,7 @@
         const yearlyExplainedRowsMap = new Map();
         const yearlyReturnSeriesMap = new Map();
         const attributionNames = payload.simulation.attribution_names || [...assetNames, '现金利息', '其他/取整差额'];
-        const attributionColorList = payload.simulation.attribution_colors || ["#d97706", "#059669", "#dc2626", "#2563eb"].concat(['#0891b2', '#7c3aed']);
+        const attributionColorList = payload.simulation.attribution_colors || ["#c58e28", "#0b8476", "#c56448", "#507ba8"].concat(['#0891b2', '#7c3aed']);
         const explainedComponentCount = attributionNames.length;
         const cashComponentIndex = assetCodes.length;
         const residualComponentIndex = explainedComponentCount > cashComponentIndex + 1
@@ -1673,11 +1640,10 @@
         metricsSection.innerHTML = buildMetricsHtml(state.metrics);
         rebalanceSection.innerHTML = buildRebalanceHtml(state.rebalanceRecords, state.initialCapital);
         if (dashboardTitle) {
-            dashboardTitle.innerText = `📊 ${strategyTitle} — 成立于 ${state.selectedYear} 年`;
+            dashboardTitle.innerText = strategyTitle;
         }
         if (dashboardDate) {
-            const scenarioLabel = selectedVolatilityTarget === null ? '不限制波动率' : `${fmtPct(selectedVolatilityTarget, 0)}波动率上限`;
-            dashboardDate.innerText = `策略成立日: ${state.selectedYear}-01-01 · 历史口径: ${scenarioLabel} · 数据截至: ${state.latestDate} · 生成时间: 2026-12-26 20:17`;
+            dashboardDate.innerText = `${state.dates[0]} 至 ${state.latestDate}`;
         }
         document.title = `${strategyDocumentTitle} — 成立于 ${state.selectedYear} 年`;
 
@@ -1694,9 +1660,9 @@
                 y: state.ytdCumulative.map((value) => value - 1),
                 name: '杠杆后组合',
                 type: 'scatter',
-                line: { color: '#f44336', width: 2.5 },
+                line: { color: '#087467', width: 2.5 },
                 fill: 'tozeroy',
-                fillcolor: 'rgba(244,67,54,0.05)'
+                fillcolor: 'rgba(8,116,103,0.07)'
             },
             {
                 x: state.dates,
@@ -1762,7 +1728,7 @@
 
         const returnYear = state.latestDate.slice(0, 4);
         renderPeriodReturnChart('chart-ytd-return',
-            buildPeriodReturnSeries(state.dates, state.ytdCumulative, `${returnYear}-01-01`), '#c2413b');
+            buildPeriodReturnSeries(state.dates, state.ytdCumulative, `${returnYear}-01-01`), '#087467');
         renderPeriodReturnChart('chart-month-return',
             buildPeriodReturnSeries(state.dates, state.ytdCumulative, trailingMonthStart(state.latestDate)), '#0f766e');
 
@@ -1772,8 +1738,8 @@
                 y: state.drawdown,
                 type: 'scatter',
                 fill: 'tozeroy',
-                fillcolor: 'rgba(244,67,54,0.15)',
-                line: { color: '#f44336', width: 1.5 },
+                fillcolor: 'rgba(186,88,68,0.11)',
+                line: { color: '#ba5844', width: 1.5 },
                 name: '回撤'
             }
         ], Object.assign({}, baseLayout, {
@@ -1787,7 +1753,7 @@
                 x: state.monthlyLabels,
                 y: state.monthlyValues,
                 type: 'bar',
-                marker: { color: state.monthlyValues.map((v) => v >= 0 ? '#2E8B57' : '#DC143C'), opacity: 0.85 },
+                marker: { color: state.monthlyValues.map((v) => v >= 0 ? '#087467' : '#b54b37'), opacity: 0.85 },
                 name: '月度收益'
             }
         ], Object.assign({}, baseLayout, {
@@ -1803,7 +1769,7 @@
                 values: state.latestWeights,
                 type: 'pie',
                 hole: 0.5,
-                marker: { colors: ["#d97706", "#059669", "#dc2626", "#2563eb"] },
+                marker: { colors: ["#c58e28", "#0b8476", "#c56448", "#507ba8"] },
                 textinfo: 'label+percent',
                 textposition: 'outside',
                 textfont: { color: fontColor, size: 11 }
@@ -1836,7 +1802,7 @@
             xaxis: Object.assign({}, baseLayout.xaxis, { type: 'category', tickangle: -30 })
         }), { responsive: true });
 
-        const attributionColors = state.attributionColors || ["#d97706", "#059669", "#dc2626", "#2563eb"].concat(['#0891b2', '#7c3aed']);
+        const attributionColors = state.attributionColors || ["#c58e28", "#0b8476", "#c56448", "#507ba8"].concat(['#0891b2', '#7c3aed']);
 
         Plotly.react('chart-attribution', state.attributionNames.map((name, idx) => ({
             x: state.monthlyLabels,
@@ -1873,7 +1839,7 @@
             volatilityTraces.push({
                 x: [state.dates[0], state.dates[state.dates.length - 1]],
                 y: [selectedVolatilityTarget, selectedVolatilityTarget],
-                name: `${fmtPct(selectedVolatilityTarget, 0)}波动率上限`,
+                name: `${fmtPct(selectedVolatilityTarget, 0)} 波动率上限`,
                 type: 'scatter',
                 mode: 'lines',
                 line: { color: '#64748b', width: 1.4, dash: 'dot' },
@@ -1896,7 +1862,7 @@
             type: 'scatter',
             mode: 'lines',
             stackgroup: 'asset-weights',
-            line: { color: ["#d97706", "#059669", "#dc2626", "#2563eb"][idx], width: 1.0 },
+            line: { color: ["#c58e28", "#0b8476", "#c56448", "#507ba8"][idx], width: 1.0 },
             opacity: 0.82,
             hovertemplate: `%{x}<br>${name} %{y:.2%}<extra></extra>`,
         }));
@@ -1913,7 +1879,7 @@
             x: state.yearlyLabels,
             y: state.yearlyValues,
             type: 'bar',
-            marker: { color: state.yearlyValues.map((value) => value >= 0 ? '#2E8B57' : '#DC143C'), opacity: 0.85 },
+            marker: { color: state.yearlyValues.map((value) => value >= 0 ? '#087467' : '#b54b37'), opacity: 0.85 },
             name: '年度收益'
         }], Object.assign({}, baseLayout, {
             height: 220,
@@ -1940,7 +1906,7 @@
             y: state.assetPerformance[idx],
             name,
             type: 'scatter',
-            line: { color: ["#d97706", "#059669", "#dc2626", "#2563eb"][idx], width: 1.5 },
+            line: { color: ["#c58e28", "#0b8476", "#c56448", "#507ba8"][idx], width: 1.5 },
             opacity: 0.75
         })), Object.assign({}, baseLayout, {
             height: 260,

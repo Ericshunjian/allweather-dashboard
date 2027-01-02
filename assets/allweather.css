@@ -1,0 +1,154 @@
+/* Shared layout of the three domestic strategy dashboards. */
+body.aw {
+  --ink:#142f37; --sub:#526c74; --teal:#096f61; --rule:#e1eae9;
+  --gold:#c58e28; --div:#0b8476; --index:#c56448; --bond:#507ba8; --cash:#a7b9be;
+  color:var(--ink); margin:0; font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums;
+}
+.aw main,.aw .decision-stack,.aw .dashboard {width:min(1140px,94%);margin-inline:auto;padding:0}
+.aw main,.aw .decision-stack {margin-top:24px;display:block}
+.aw .dashboard {margin-block:16px 24px}
+.aw .aw-heading,.aw .aw-controls,.aw .aw-title,.aw .aw-control,.aw .allocation-toolbar,.aw .capital-input-label,.aw .capital-input-wrap {
+  display:flex;align-items:center;gap:10px
+}
+.aw .aw-heading,.aw .allocation-toolbar {justify-content:space-between}
+.aw .aw-heading {margin-bottom:16px;gap:16px;flex-wrap:wrap}
+.aw .aw-title h1 {font-size:25px;color:var(--ink);line-height:1.4;letter-spacing:.2px;margin:0}
+.aw .aw-title .badge {font-size:12px;color:var(--teal);background:#e1f2ec;border-radius:5px;padding:3px 8px;font-weight:600}
+.aw .aw-date {font-size:13px;color:var(--sub);margin-top:6px}
+.aw .aw-controls {gap:20px;flex-wrap:wrap}
+.aw .aw-control,.aw .capital-input-label {font-size:13px;color:var(--sub);white-space:nowrap}
+.aw .aw-segments,.aw .seg {display:flex;background:#e8efef;padding:3px;gap:2px;border-radius:7px}
+.aw select,.aw .aw-segments button,.aw .seg button {
+  line-height:1.4;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  min-height:32px;padding:5px 12px;border:0;border-radius:5px;background:none;color:#49656c;white-space:nowrap
+}
+.aw select {border:1px solid #d6e2e1;background:white;color:var(--ink);height:38px}
+.aw .aw-segments button {min-width:53px}
+.aw button[aria-pressed=true] {background:var(--teal);color:white;box-shadow:0 1px 2px #0a504216}
+.aw button[aria-pressed=false]:hover {background:#d9e8e5}
+.aw :is(button,select,summary,canvas):focus-visible,.aw .capital-input-wrap:focus-within {outline:2px solid #289689;outline-offset:2px}
+.aw .metrics-bar {padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.aw .metrics-bar .metric {padding:14px 2px;text-align:center;min-width:0;border:0;box-shadow:none;border-radius:0;position:relative}
+.aw .metric:not(:first-child)::before {content:"";position:absolute;top:23%;bottom:23%;left:0;width:1px;background:var(--rule)}
+.aw .metric .label {color:var(--sub);font-size:12px;letter-spacing:0;text-transform:none;margin:0 0 4px}
+.aw .metric .value {line-height:1.4;font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.35px}
+.aw .metric .positive {color:var(--teal)}
+.aw .metric .negative,.aw .neg {color:#ae4b37}
+.aw .dashboard-loading {margin:10px 0 0;border-color:var(--teal);background:#ebf5f1}
+.aw .card,.aw .panel,.aw .allocation-panel {background:white;border-radius:10px;border:1px solid var(--rule);padding:18px 20px;min-width:0;box-shadow:none}
+.aw .allocation-panel {margin:16px 0 0}
+.aw .allocation-toolbar {background:none;border:0;padding:0;flex-direction:row;flex-wrap:wrap}
+.aw .allocation-toolbar h2,.aw .card h3,.aw .panel h2 {font-size:17px;font-weight:650;color:var(--ink);border:0;padding:0;line-height:1.5}
+.aw .card h3 {margin:0 0 10px}
+.aw .capital-input-wrap {font-weight:600;gap:4px;background:white;border:1px solid #d5e2e0;padding:6px 10px;border-radius:6px;color:var(--ink)}
+.aw .capital-input-wrap input {font:600 16px/1.4 "Segoe UI",sans-serif;min-width:0;width:126px;outline:none;border:0;color:var(--ink);text-align:right;background:none}
+.aw .allocation-meta,.aw .allocation-note,.aw .note,.aw .chart-note {color:var(--sub);font-size:12px;line-height:1.65}
+.aw .allocation-meta {padding:6px 0 0}
+.aw .allocation-note {margin:10px 0 0}
+.aw .allocation-head,.aw .allocation-row {display:grid;align-items:center;grid-template-columns:1.15fr .8fr 1.1fr 1.05fr;gap:12px;text-align:right;padding:8px 14px}
+.aw .allocation-head {color:var(--sub);font-size:12px;background:#f4f8f8;font-weight:500}
+.aw .allocation-row {min-height:53px;border-bottom:1px solid #edf1f1}
+.aw .allocation-row:hover {background:#f8fbfb}
+.aw .allocation-head :first-child,.aw .allocation-asset {text-align:left}
+.aw .allocation-asset {padding-left:17px;position:relative}
+.aw .allocation-asset::before {position:absolute;left:0;top:7px;background:var(--asset);width:9px;height:9px;border-radius:50%;content:""}
+.aw :is(.allocation-row,.aw-band i):nth-child(1){--asset:var(--gold)}
+.aw :is(.allocation-row,.aw-band i):nth-child(2){--asset:var(--div)}
+.aw :is(.allocation-row,.aw-band i):nth-child(3){--asset:var(--index)}
+.aw :is(.allocation-row,.aw-band i):nth-child(4){--asset:var(--bond)}
+.aw .aw-band i:last-child{--asset:var(--cash)}
+.aw .allocation-asset strong,.aw .allocation-cell strong {font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;display:block;overflow-wrap:anywhere}
+.aw .allocation-asset span,.aw .allocation-cell span {display:block;color:#637981;font-size:11px;line-height:1.4;margin-top:1px;font-weight:400}
+.aw .allocation-cell::before {display:none}
+.aw .allocation-summary.with-volatility {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 0;padding:12px 0;gap:0;border-radius:7px;background:#f3f8f7}
+.aw .allocation-summary>div {border-radius:0;background:none;padding:0 14px;min-width:0}
+.aw .allocation-summary>div+div {border-left:1px solid #dce8e5}
+.aw .allocation-summary span,.aw .allocation-summary small {font-size:12px;color:var(--sub);display:block}
+.aw .allocation-summary strong {font-size:17px;color:var(--ink);font-weight:650;display:block;margin:3px 0;overflow-wrap:anywhere}
+.aw .allocation-summary span.cash::before {content:"";display:inline-block;width:8px;height:8px;background:var(--cash);border-radius:50%;margin-right:6px}
+.aw .aw-breakdown {display:flex;gap:12px;font-size:12px;color:var(--sub);align-items:center;margin:12px 0}
+.aw .aw-band {display:flex;flex:1;overflow:hidden;border-radius:3px;height:8px}
+.aw .aw-band i {background:var(--asset)}
+.aw .aw-band i+i {box-shadow:inset 1px 0 white}
+.aw .aw-alert {color:#ac402c;font-size:13px;margin-top:6px}
+.aw .panel {margin:16px 0 0}
+.aw .panel summary {font-size:15px;color:var(--ink);cursor:pointer}
+.aw .rebalance-trigger,.aw .table-wrap thead th {background:#f5f9f9}
+.aw footer,.aw .footer {font-size:12px;text-align:center;color:var(--sub);padding-bottom:25px}
+.aw .calendar th,.aw .calendar td {text-align:center;padding:9px 4px;border:2px solid white;font-size:12px}
+.aw .calendar td:first-child,.aw .calendar th:first-child {position:sticky;left:0;background:#f3f7f7;font-weight:600}
+.aw .calendar td:last-child {font-weight:700}
+@media(max-width:1060px){
+  .aw .metrics-bar {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .aw .metrics-bar .metric {padding:10px 2px}
+  .aw .metric:nth-child(5)::before {display:none}
+  .aw .metric:nth-child(n+5){border-top:1px solid #eff3f2}
+}
+@media(max-width:900px){
+  .aw .aw-controls {gap:12px}
+  .aw .aw-heading {gap:12px}
+  .aw .capital-input-label {width:auto}
+  .aw .allocation-head,.aw .allocation-row {gap:8px;grid-template-columns:1.15fr .8fr 1.1fr 1.05fr;padding:9px 6px}
+  .aw .allocation-summary>div {padding:0 10px}
+}
+@media(max-width:680px){
+  .aw main,.aw .decision-stack,.aw .dashboard {width:95%}
+  .aw main,.aw .decision-stack {margin-top:14px}
+  .aw .panel,.aw .dashboard,.aw .allocation-panel {margin-top:10px}
+  .aw .aw-heading {margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .aw .aw-title h1 {font-size:21px}
+  .aw .aw-date {font-size:11.5px;margin-top:4px}
+  .aw .aw-controls {display:contents}
+  .aw .aw-control {gap:6px;font-size:12px}
+  .aw .aw-control.year {flex-direction:column;gap:3px;font-size:11px}
+  .aw .aw-control select {height:32px;padding:2px 6px}
+  .aw .aw-control.risk-level {grid-column:1/-1;justify-content:space-between}
+  .aw .aw-segments {max-width:76%;flex:1}
+  .aw .aw-segments button {padding:5px 2px;font-size:12px;min-width:0;flex:1}
+  .aw .metrics-bar .metric {padding:9px 0}
+  .aw .metric .label {font-size:11px;margin-bottom:2px}
+  .aw .metric .value {font-size:clamp(14px,4.2vw,18px)}
+  .aw .card,.aw .panel,.aw .allocation-panel {padding:12px}
+  .aw .allocation-toolbar {gap:7px}
+  .aw .allocation-toolbar h2,.aw .panel h2,.aw .card h3 {font-size:16px}
+  .aw .capital-input-label {font-size:12px;gap:6px}
+  .aw .capital-input-wrap {padding:5px 7px}
+  .aw .capital-input-wrap input {width:104px}
+  .aw .allocation-head,.aw .allocation-row {grid-template-columns:1.23fr .88fr 1.2fr 1fr;gap:4px;padding:8px 0}
+  .aw .allocation-head {font-size:11px}
+  .aw .allocation-head span:first-child {padding-left:4px}
+  .aw .allocation-asset {padding-left:11px}
+  .aw .allocation-asset::before {width:7px;height:7px;top:6px}
+  .aw .allocation-asset strong,.aw .allocation-cell strong {font-size:12px;line-height:1.45}
+  .aw .allocation-cell span,.aw .allocation-asset span {font-size:10px}
+  .aw .allocation-summary.with-volatility {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;padding:10px 0}
+  .aw .allocation-summary>div:nth-child(3){border:0}
+  .aw .allocation-summary strong {font-size:16px;margin:1px 0}
+  .aw .allocation-summary small,.aw .allocation-summary span {font-size:11px}
+  .aw .allocation-note,.aw .allocation-meta {font-size:11.5px}
+  .aw .aw-breakdown {margin:9px 0;font-size:11px;gap:8px}
+}
+@media(max-width:410px){
+  .aw .allocation-row,.aw .allocation-head {grid-template-columns:1fr .77fr 1.16fr 1fr}
+  .aw .allocation-asset strong,.aw .allocation-cell strong {font-size:11px}
+  .aw .allocation-asset span {font-size:9px}
+  .aw .allocation-asset {overflow-wrap:anywhere}
+  .aw .allocation-head {font-size:10.5px}
+}
+@media(max-width:480px) {
+  .aw .allocation-asset strong[data-short] {font-size:0}
+  .aw .allocation-asset strong[data-short]::after {content:attr(data-short);font-size:11.5px}
+  .aw .allocation-head,.aw .allocation-row {grid-template-columns:1.07fr .78fr 1.27fr 1.08fr}
+  .aw .allocation-cell span {font-size:9.5px}
+}
+@media(max-width:360px){
+  .aw .allocation-asset span {display:none}
+  .aw .allocation-asset strong[data-short]::after {font-size:10.5px}
+  .aw .allocation-panel {padding:10px 8px}
+  .aw .allocation-head,.aw .allocation-row {gap:2px}
+  .aw .allocation-asset {padding-left:9px}
+  .aw .allocation-meta {font-size:10.5px}
+  .aw .allocation-cell span {font-size:9px}
+  .aw .aw-heading {gap:6px}
+  body.aw .strategy-variant-nav a {padding-inline:3px!important;font-size:11px!important}
+}

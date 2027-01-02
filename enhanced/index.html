@@ -8,11 +8,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;--teal:#087467;--ink:#132b32;--sub:#536f76;--line:#e1e9e8;--blue:#527ba2;font-size:14px;line-height:1.55}main{width:min(1140px,94%);margin:24px auto 42px}h1,h2,p,h3{margin:0}h1{line-height:1.4}h2{font-size:17px}h3{font-size:14px}p,.note,small{font-size:13px;color:var(--sub)}.note{margin-top:12px;line-height:1.75}header p{margin-top:6px}.row,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:flex-start}.tag{font-size:12px;color:#046659;background:#e0f2eb;padding:3px 9px;border-radius:4px}.panel,.metrics{margin-top:15px}.panel{padding:18px 20px;min-width:0}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.metric{padding:14px 17px}.metric strong{font:650 25px/1.5 'Segoe UI',sans-serif;display:block;letter-spacing:-.5px}.metric:first-child strong,.green,.pos{color:var(--teal)}.neg{color:#b34a30}.metric small{display:block;font-size:12px}.metric p{font-weight:550}.seg{display:inline-flex;background:#eff4f4;border-radius:6px;padding:3px;gap:2px}button,select{font:inherit;cursor:pointer;color:var(--sub);border:0;background:none;padding:5px 12px;border-radius:4px;font-size:13px;white-space:nowrap}button[aria-pressed=true]{color:#fff;background:#106c61;font-weight:600}button:not([aria-pressed=true]):hover{background:#dceae8}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #41978f;outline-offset:2px}select{border:1px solid #d6e3e2;background:white;color:var(--ink)}.risk{color:var(--sub);font-size:13px}.risk button{min-width:55px;padding:5px 9px}@media(max-width:670px){.risk button{min-width:33px;padding:5px 7px}}.grid{display:grid;grid-template-columns:1.82fr 1fr;gap:14px}.dot{display:inline-block;vertical-align:middle;border-radius:50%}.plot{position:relative;margin-top:13px}canvas{width:100%;height:286px;touch-action:pan-y;display:block}.tip{position:absolute;pointer-events:none;background:#14333bf5;color:white;padding:9px 12px;font-size:12px;border-radius:5px;line-height:1.8}.tip b{margin-left:12px;float:right}.graph .note{min-height:22px}.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}td,th{padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#f5f9f9;color:var(--sub);font-size:12px;font-weight:550}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f5faf9}.pos,.neg{font-weight:600}.alloc td,.alloc th{padding:8px 6px}.dot{width:8px;height:8px;margin-right:7px}.alloc .scroll{margin-top:10px}.band{display:flex;gap:2px;overflow:hidden;border-radius:3px;height:10px;margin:14px 0 10px}.band i{display:block}.alloc .note{font-size:12px}.highlight{background:#eaf6f2;font-weight:600;color:var(--teal)}.bars{width:29%}.bars i{height:7px;display:block;border-radius:0 3px 3px 0;margin:4px 0}.bars i:first-child{background:var(--teal)}.bars i+i{background:var(--blue)}.bars{text-align:left}.stats td:first-child{font-weight:600}summary{cursor:pointer;font-weight:600}footer{margin:20px 0;color:var(--sub);font-size:12px}#status{text-align:center;color:#9a4928}footer a{color:var(--teal)}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.metrics{gap:6px}.metric{padding:10px}.metric strong{font-size:22px}.alloc td,.alloc th{padding:9px}.alloc .band{height:12px}}
-@media(max-width:670px){main{margin-top:14px;width:95%}.metrics{grid-template-columns:repeat(6,1fr)}.metric{grid-column:span 2}.metric:nth-child(-n+2){grid-column:span 3}.metric strong{font-size:20px}.metric p,.metric small{font-size:11px}.panel{padding:13px 11px;margin-top:10px}.metrics{margin-top:11px}.grid{gap:0}.risk{justify-content:space-between;width:100%}canvas{height:218px}td,th{padding:9px 7px}.bars{display:none}.years td,.years th{padding:9px 3px}.panel h2{font-size:16px!important}.panel button,.panel select{font-size:12px;padding:5px 8px}p,.note{font-size:12px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:#f6fafa}.scroll .highlight td:first-child{background:#eaf6f2}.alloc td,.alloc th{padding:8px 4px}.years,.alloc table{font-size:12px}.metric{padding:9px}.row,.line{gap:7px}}
+@media(max-width:670px){main{margin-top:14px;width:95%}.metrics{grid-template-columns:repeat(6,1fr)}.metric strong{font-size:20px}.metric p,.metric small{font-size:11px}.panel{padding:13px 11px;margin-top:10px}.metrics{margin-top:11px}.grid{gap:0}.risk{justify-content:space-between;width:100%}canvas{height:218px}td,th{padding:9px 7px}.bars{display:none}.years td,.years th{padding:9px 3px}.panel h2{font-size:16px!important}.panel button,.panel select{font-size:12px;padding:5px 8px}p,.note{font-size:12px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:#f6fafa}.scroll .highlight td:first-child{background:#eaf6f2}.alloc td,.alloc th{padding:8px 4px}.years,.alloc table{font-size:12px}.metric{padding:9px}.row,.line{gap:7px}}
 .logHead{margin-top:14px}.metric strong{margin-top:4px}.alloc td{padding-block:10px}.risk button{min-width:56px}.risk span{font-weight:500}.plot{overflow:hidden}.band{gap:0}summary::marker{color:var(--teal)}@media(max-width:670px){header p{font-size:11.5px}.risk{margin-top:4px}.alloc td{padding-block:8px}}
 </style>
+<link rel="stylesheet" href="../assets/allweather.css?v=20270102a">
 </head>
-<body data-section="enhanced">
+<body class="aw" data-section="enhanced">
 <nav class="strategy-variant-nav" aria-label="大类策略">
 <a href="../">全天候·稳定版</a>
 <a href="../strict-risk-parity/">全天候·均衡版</a>
@@ -24,21 +25,43 @@
 <a href="../us-timing/">美股择时</a>
 </nav>
 <main>
-<header class="row">
-<div><div class="line"><h1>全天候·增强版</h1><span class="tag">历史模拟</span></div><p id="asof"></p></div>
-<div class="line risk"><span>预测波动率上限</span><div id="vol" class="seg" role="group" aria-label="预测波动率上限"><button aria-pressed="true">10%</button><button aria-pressed="false">不限</button></div></div>
+<header class="aw-heading">
+    <div>
+        <div class="aw-title"><h1 id="dashboard-title">全天候·增强版</h1><span class="badge">历史模拟</span></div>
+        <div id="dashboard-date" class="aw-date">正在加载历史数据…</div>
+    </div>
+    <div class="aw-controls">
+        <div class="aw-control risk-level"><span>预测波动率上限</span><div id="vol" class="aw-segments" role="group" aria-label="预测波动率上限"><button aria-pressed="true">10%</button><button aria-pressed="false">不限</button></div></div>
+    </div>
 </header>
-<div class="metrics" id="metrics" aria-live="polite"></div>
-<div class="grid">
+<div class="metrics-bar" id="metrics" aria-live="polite"></div>
+<section class="allocation-panel">
+    <div class="allocation-toolbar">
+        <h2>模拟配置</h2>
+        <label class="capital-input-label">
+            <span>模拟资金</span>
+            <span class="capital-input-wrap">¥ <input id="calc-capital" aria-label="模拟资金（元）" type="number" min="1" step="any" inputmode="decimal" value="5000000"></span>
+        </label>
+    </div>
+    <div class="allocation-meta">期末模拟持仓 · 配置日期 <span id="posdate"></span></div>
+    <div class="aw-breakdown"><span>资金占用分布</span><div id="band" class="aw-band" role="img" aria-label="资金占用分布"></div></div>
+    <div class="allocation-head"><span>资产</span><span>名义权重</span><span>名义金额</span><span>资金占用</span></div>
+    <div id="allocation"></div>
+    <div class="allocation-summary with-volatility">
+        <div><span>预计资金占用</span><strong id="occupied"></strong><small id="usage"></small></div>
+        <div><span class="cash">可用现金</span><strong id="free"></strong><small id="cashShare"></small></div>
+        <div><span>总名义敞口</span><strong id="gross"></strong><small id="multiple"></small></div>
+        <div><span>实际跟踪误差</span><strong id="tracking"></strong><small>主动风险预算 6%</small></div>
+    </div>
+    <div class="allocation-note">权重按总名义敞口计算，期货按保证金占用资金。金额按期末比例换算，未重新取整手数。修改模拟资金只影响本表。</div>
+</section>
 <section class="panel graph"><div class="row"><h2>历史表现</h2>
 <div class="line"><div id="mode" class="seg" role="group" aria-label="图表类型"><button aria-pressed="true">净值</button><button aria-pressed="false">回撤</button></div><select id="range" aria-label="图表年份"><option value="">全区间</option></select></div></div>
 <div class="plot"><canvas id="chart" tabindex="0" aria-label="日度模拟净值，左右方向键可逐日查看"></canvas><div class="tip" id="tip" hidden></div></div>
 <p class="note" id="chartNote"></p></section>
-<section class="panel alloc"><div class="row"><h2>模拟持仓</h2><small id="posdate"></small></div>
-<div class="band" id="band" aria-label="资金占用构成"></div>
-<div class="scroll"><table id="allocation"></table></div>
-<p class="note">按净资产计。国债期货的资金占用为保证金，名义敞口计入杠杆。</p></section>
-</div>
+<details class="panel"><summary>月度收益</summary>
+<div class="scroll"><table id="monthly" class="calendar" aria-label="各年月度模拟收益率"></table></div>
+<p class="note">按月末净值计算，首尾月份仅覆盖样本内交易日。</p></details>
 <section class="panel"><div class="row"><h2>年度表现</h2><small>已扣模拟交易成本</small></div>
 <div class="scroll"><table class="years" id="years"></table></div>
 <p class="note">* 首尾年度仅统计回测覆盖的交易日。最大回撤按各年独立计算。</p></section>
@@ -51,8 +74,8 @@
 <p class="note" id="riskSummary"></p>
 <p class="note">按月调仓，于下一交易日收盘模拟成交。权益采用全收益指数，黄金采用场内基金，国债期货按整手交易，计入现金利息和估算交易、移仓成本。年化收益按复利计算，波动率和夏普比率按日收益年化，现金参考利率为年化 2%。</p>
 <p class="note">历史估值由留存的组合估值数据还原，部分指数含发布前回溯数据。未模拟盘中追保及真实基金跟踪偏差。杠杆会放大盈亏，历史模拟不代表实盘或未来收益。</p></details>
-<footer>仅供研究，不构成投资建议。</footer>
+<footer>全天候·增强版 · 历史模拟仅供研究，实际波动可能高于预测上限。</footer>
 </main>
 <script src="./snapshot.js?v=20270102"></script>
-<script src="./view.js?v=20270102"></script>
+<script src="./view.js?v=20270102a"></script>
 </body></html>
