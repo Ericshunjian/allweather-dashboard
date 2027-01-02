@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T20:48:01",
+  "generated_at": "2027-01-02T16:14:23",
   "year": 2026,
   "capital": 5000000,
   "entrypoint": "index.html",
@@ -7,17 +7,20 @@
     {
       "id": "risk-parity",
       "label": "全天候·稳定版",
-      "path": "index.html"
+      "path": "index.html",
+      "data_as_of": "2026-12-31"
     },
     {
       "id": "strict-risk-parity",
       "label": "全天候·均衡版",
-      "path": "strict-risk-parity/index.html"
+      "path": "strict-risk-parity/index.html",
+      "data_as_of": "2026-12-31"
     },
     {
       "id": "enhanced",
       "label": "全天候·增强版",
-      "path": "enhanced/index.html"
+      "path": "enhanced/index.html",
+      "data_as_of": "2026-12-31"
     },
     {
       "id": "intrinsic-return",

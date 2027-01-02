@@ -72,7 +72,7 @@ function calendar(){
 }
 function annual(){
  const data=current.annual,max=Math.max(...data.map(x=>Math.abs(x[1])));
- const lines=data.map(([y,r,dd,vol],i)=>'<tr><td>'+y+(!i||i===data.length-1?' *':'')+'</td><td class="bars"><i style="width:'+Math.abs(r)*100/max+'%"></i></td><td class="'+(r<0?'neg':'pos')+'">'+pct(r)+'</td><td>'+pct(dd)+'</td><td>'+pct(vol)+'</td></tr>');
+ const lines=data.map(([y,r,dd,vol],i)=>'<tr><td>'+y+(!i?' *':'')+'</td><td class="bars"><i style="width:'+Math.abs(r)*100/max+'%"></i></td><td class="'+(r<0?'neg':'pos')+'">'+pct(r)+'</td><td>'+pct(dd)+'</td><td>'+pct(vol)+'</td></tr>');
  $('years').innerHTML='<thead><tr><th>年度</th><th class="bars"></th><th>收益率</th><th>最大回撤</th><th>年化波动</th></tr></thead><tbody>'+lines.reverse().join('')+'</tbody>';
 }
 function orders(){
