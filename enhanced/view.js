@@ -49,27 +49,6 @@ function allocation(){
  for(const [id,value] of Object.entries(totals))$(id).textContent=value;
 }
 $('calc-capital').addEventListener('input',allocation);
-function calendar(){
- const months=new Map();
- let base=1;
- for(let i=0;i<D.length;i++){
-  const key=D[i].slice(0,7);
-  if(i===D.length-1||key!==D[i+1].slice(0,7)){
-   months.set(key,100*(current.nav[i]/base-1));base=current.nav[i];
-  }
- }
- const headers=Array.from({length:12},(_,i)=>(i+1)+'月');
- const lines=current.annual.slice().reverse().map(([year,total])=>{
-  const cells=headers.map((_,i)=>{
-   const value=months.get(year+'-'+String(i+1).padStart(2,'0'));
-   if(value===undefined)return '<td>—</td>';
-   const rgb=value>=0?'9,132,118':'197,100,72';
-   return '<td style="background:rgba('+rgb+','+Math.min(.35,.05+Math.abs(value)/24)+')">'+pct(value)+'</td>';
-  });
-  return '<tr><td>'+year+'</td>'+cells.join('')+'<td>'+pct(total)+'</td></tr>';
- });
- $('monthly').innerHTML=table(['年度',...headers,'合计'],lines);
-}
 function annual(){
  const data=current.annual,max=Math.max(...data.map(x=>Math.abs(x[1])));
  const lines=data.map(([y,r,dd,vol],i)=>'<tr><td>'+y+(!i?' *':'')+'</td><td class="bars"><i style="width:'+Math.abs(r)*100/max+'%"></i></td><td class="'+(r<0?'neg':'pos')+'">'+pct(r)+'</td><td>'+pct(dd)+'</td><td>'+pct(vol)+'</td></tr>');
@@ -130,7 +109,9 @@ canvas.onpointerleave=canvas.onblur=()=>{focus=-1;draw()};
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Escape'].includes(e.key)){e.preventDefault();const n=plot.last-plot.start;focus=e.key==='Escape'?-1:Math.max(0,Math.min(n,(focus<0?n:focus)+(e.key==='ArrowLeft'?-1:1)));draw()}};
 function render(){
  current=state.vol?snapshot.uncapped:snapshot.ten;
- mark('vol',state.vol);metrics();makeChart();annual();orders();allocation();calendar();
+ mark('vol',state.vol);metrics();makeChart();annual();orders();allocation();
+ if(typeof updateReport==='function') updateReport(current,state.vol);
+ else $('returns').textContent='明细加载失败，请刷新后重试。';
 }
 function syncURL(){
  if(!location.protocol.startsWith('http'))return;
@@ -147,4 +128,5 @@ for(const id of ['vol','mode']){
 }
 $('range').onchange=makeChart;$('ordersYear').onchange=orders;
 render();syncURL();new ResizeObserver(draw).observe(canvas);
+document.querySelector('[href="#records"]').onclick=()=>{$('records').open=true};
 })();

@@ -12,6 +12,7 @@
 .logHead{margin-top:14px}.metric strong{margin-top:4px}.alloc td{padding-block:10px}.risk button{min-width:56px}.risk span{font-weight:500}.plot{overflow:hidden}.band{gap:0}summary::marker{color:var(--teal)}@media(max-width:670px){header p{font-size:11.5px}.risk{margin-top:4px}.alloc td{padding-block:8px}}
 </style>
 <link rel="stylesheet" href="../assets/allweather.css?v=20270102a">
+<link rel="stylesheet" href="./report.css?v=20270102b">
 </head>
 <body class="aw" data-section="enhanced">
 <nav class="strategy-variant-nav" aria-label="大类策略">
@@ -35,7 +36,9 @@
     </div>
 </header>
 <div class="metrics-bar" id="metrics" aria-live="polite"></div>
-<section class="allocation-panel">
+<nav class="report-links" aria-label="本页目录">
+<a href="#allocationPanel">模拟配置</a><a href="#performance">净值回撤</a><a href="#weights">资产权重</a><a href="#returns">月度收益</a><a href="#comparison">收益归因</a><a href="#risk">风险分析</a><a href="#records">调仓记录</a></nav>
+<section class="allocation-panel" id="allocationPanel">
     <div class="allocation-toolbar">
         <h2>模拟配置</h2>
         <label class="capital-input-label">
@@ -55,17 +58,70 @@
     </div>
     <div class="allocation-note">权重按总名义敞口计算，期货按保证金占用资金。金额按期末比例换算，未重新取整手数。修改模拟资金只影响本表。</div>
 </section>
-<section class="panel graph"><div class="row"><h2>历史表现</h2>
+<section class="panel graph" id="performance"><div class="row"><h2>历史表现</h2>
 <div class="line"><div id="mode" class="seg" role="group" aria-label="图表类型"><button aria-pressed="true">净值</button><button aria-pressed="false">回撤</button></div><select id="range" aria-label="图表年份"><option value="">全区间</option></select></div></div>
 <div class="plot"><canvas id="chart" tabindex="0" aria-label="日度模拟净值，左右方向键可逐日查看"></canvas><div class="tip" id="tip" hidden></div></div>
 <p class="note" id="chartNote"></p></section>
-<details class="panel"><summary>月度收益</summary>
-<div class="scroll"><table id="monthly" class="calendar" aria-label="各年月度模拟收益率"></table></div>
-<p class="note">按月末净值计算，首尾月份仅覆盖样本内交易日。</p></details>
+<div class="analysis-grid short-series">
+  <section class="panel"><div class="row"><h2>年内收益走势</h2><strong id="yearGain"></strong></div>
+    <div class="figure" id="yearPlot"></div><p class="note" id="yearNote"></p></section>
+  <section class="panel"><div class="row"><h2>近一个月收益走势</h2><strong id="monthGain"></strong></div>
+    <div class="figure" id="monthPlot"></div><p class="note" id="monthNote"></p></section>
+</div>
+<section class="panel" id="weights">
+  <div class="row"><h2>模拟持仓权重</h2>
+    <div class="seg" id="basis" role="group" aria-label="持仓展示口径"><button aria-pressed="true">名义权重</button><button aria-pressed="false">资金占用</button></div>
+  </div>
+  <div class="weights-layout">
+    <div><p class="eyeline" id="weightDate"></p><div class="weight-today">
+      <div id="donut" role="img"><div><small id="donutLabel"></small><b id="donutValue"></b></div></div>
+      <div id="weightKey"></div>
+    </div></div>
+    <div><p class="eyeline">资产权重时间序列</p><div class="figure" id="weightPlot"></div></div>
+  </div>
+  <p class="note" id="basisNote"></p>
+</section>
+<section class="panel" id="returns">
+  <div class="row"><h2>月度收益</h2><small>选择月份或年度合计查看收益归因</small></div>
+  <div class="scroll"><table id="monthly" class="calendar" aria-label="月度收益与年度复合回报"></table></div>
+  <div id="monthCards"></div>
+  <div class="calendar-footer"><span>首月从回测起始日统计，合计按复利计算。</span><span class="scale">亏损<i></i>盈利</span></div>
+  <div id="breakdown">
+    <div class="row period-head"><h2 id="periodName">收益归因</h2><strong id="periodGain"></strong></div>
+    <div id="contributions" aria-live="polite"></div>
+    <p class="note">各项为对组合收益的贡献，单位为百分点。分项独立四舍五入，费用含交易和移仓成本。</p>
+  </div>
+</section>
+<section class="panel" id="comparison">
+  <div class="row"><h2 id="periodTitle">月度收益与归因</h2>
+    <select id="periodRange" aria-label="收益归因区间"></select>
+  </div>
+  <div class="analysis-grid attribution">
+    <div><p class="eyeline" id="barsCaption">组合收益率</p><div class="figure" id="periodPlot"></div></div>
+    <div><p class="eyeline">分项贡献（百分点）</p><div class="figure" id="partsPlot"></div></div>
+  </div>
+  <div id="partsLegend" class="chart-key"></div>
+</section>
 <section class="panel"><div class="row"><h2>年度表现</h2><small>已扣模拟交易成本</small></div>
 <div class="scroll"><table class="years" id="years"></table></div>
 <p class="note">* 首年从回测起始日统计。最大回撤按各年独立计算。</p></section>
-<details class="panel"><summary>模拟调仓记录</summary>
+<div class="analysis-grid" id="risk">
+  <section class="panel">
+    <div class="row"><h2>各资产区间走势</h2><select id="assetRange" aria-label="各资产表现区间"><option value="">全区间</option></select></div>
+    <div id="assetsLegend" class="chart-key"></div>
+    <div class="figure" id="assetsPlot"></div>
+    <p class="note">展示各资产自身的区间累计收益。权益使用全收益指数，国债期货使用复权连续序列。</p>
+  </section>
+  <section class="panel"><div class="row"><h2>近期资产相关性</h2><small>近 125 个交易日</small></div>
+    <div class="correlation"><table id="matrix" aria-label="各资产日收益相关系数"></table></div>
+    <div class="calendar-footer"><span id="corrDates"></span><span class="scale">负相关<i></i>正相关</span></div>
+  </section>
+  <section class="panel"><div class="row"><h2>组合滚动波动率</h2><strong id="volNow"></strong></div>
+    <div class="figure" id="volPlot"></div><p class="note">过去 250 个交易日的日收益波动率，按年化口径展示。</p></section>
+  <section class="panel"><div class="row"><h2>名义杠杆走势</h2><strong id="levNow"></strong></div>
+    <div class="figure" id="leveragePlot"></div><p class="note">四类资产的总名义敞口除以当日净资产。期货按名义金额计算。</p></section>
+</div>
+<details class="panel" id="records"><summary>模拟调仓记录</summary>
 <div class="row logHead"><small>调仓后敞口占净资产的比例</small><select id="ordersYear" aria-label="调仓年份"></select></div>
 <div class="scroll"><table id="orders"></table></div>
 <p class="note">按月展示模拟调仓当日收盘后的持仓。可用现金已扣除期货保证金。</p></details>
@@ -77,5 +133,7 @@
 <footer>全天候·增强版 · 历史模拟仅供研究，实际波动可能高于预测上限。</footer>
 </main>
 <script src="./snapshot.js?v=20270102161423"></script>
-<script src="./view.js?v=20270102161423"></script>
+<script src="./history.js?v=20270102b"></script>
+<script src="./report.js?v=20270102b"></script>
+<script src="./view.js?v=20270102b"></script>
 </body></html>
