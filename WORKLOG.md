@@ -2,6 +2,12 @@
 
 按照 AGENTS.md 维护：每次完成有实质进展的任务后新增一条，最新在前，保留历史。这里不记录个人账户、实际持仓或受限数据。
 
+### 2027-01-02 20:44（北京时间） | Codex / 暂停展示全天候稳定版
+- gh-pages 基线 3de296bcb502，本地分支 codex/hide-stable，发布提交 bc29c1ce82caa3d3789cf07c91d3ccaaae5f7d88。交接基线 main ba24e01f59f5。
+- 按 Eric 要求，仅展示均衡版、增强版。均衡版同步为根目录首页，保留 strict-risk-parity/ 与 enhanced/ 原网址。已从站内导航、内在收益率页面两个情景的下拉选项和 site_manifest.json 隐藏稳定版，更新相关 404 页面。未改变算法、历史模拟、数据文件或发布计划。
+- 验证 git diff --check、首页 61 个数据路径、Playwright 桌面和手机端首页指标一致性、跨页导航、估值切换。Pages 发布成功，18 个线上文件与发布版本一致。策略数据截至 2026-12-31，独立估值页日期未改。
+- 后续发布请持续隐藏稳定版，更新均衡版时同步根目录与子目录，注意资源路径层级。原 Windows 整站生成器未改。待 Eric 要求恢复时，参考 gh-pages 3de296bcb502 的稳定版首页、导航、估值选项与清单，沿用 data/risk-parity 并核对最新数据，不要整站回滚。
+
 ### 2027-01-02 17:10（北京时间） | Codex / 增强版持仓与收益分析
 - 发布基线 gh-pages 344588777ed0，工作分支 codex/enhanced-analytics，提交 3de296bcb5021df80fc07d3a3b6adceee46b8949。交接基线 main 72e56cbdf3b6。
 - 更新 enhanced/index.html、404.html、view.js，新增同目录 report.css、report.js、history.js。补充模拟持仓的名义权重及资金占用时间序列、月度收益日历、月度与年度分项贡献、年内及近月走势、资产走势与相关性、滚动波动率和杠杆。保留两档波动设置、主动预算及原有模拟净值，不改其他页面与自动发布安排。
